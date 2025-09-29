@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getPosts } from '$lib/data.remote';
+	import { getPosts } from '../lib/posts.remote';
 	import GetPosts from './GetPosts.svelte';
 
 	const posts = getPosts('a');
