@@ -1,0 +1,46 @@
+<script lang="ts">
+	import { getPosts } from '$lib/data.remote';
+	import GetPosts from './GetPosts.svelte';
+
+	const posts = getPosts('a');
+	const posts2 = getPosts('b');
+</script>
+
+<section>
+	<h2>GetPosts</h2>
+	<GetPosts>
+		{#snippet children(posts)}
+			{#each await posts as post}
+				<p>{post.id}:{post.title}</p>
+			{/each}
+		{/snippet}
+	</GetPosts>
+</section>
+<section>
+	<h2>posts</h2>
+	{#each await posts as post}
+		<p>{post.id}:{post.title}</p>
+	{/each}
+	<button
+		onclick={() => {
+			posts.refresh();
+		}}>refresh posts</button
+	>
+</section>
+<section>
+	<h2>posts2</h2>
+	{#each await posts2 as post}
+		<p>{post.id}:{post.title}</p>
+	{/each}
+	<button
+		onclick={() => {
+			posts2.refresh();
+		}}>refresh posts2</button
+	>
+</section>
+
+<style>
+	h2 {
+		font-size: 2rem;
+	}
+</style>
