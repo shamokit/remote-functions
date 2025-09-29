@@ -5,6 +5,8 @@
 
 	const posts = getPosts('a');
 	const posts2 = getPosts('b');
+
+	const postsInTemplate = await getPosts('a');
 </script>
 
 <section>
@@ -16,6 +18,12 @@
 			{/each}
 		{/snippet}
 	</GetPosts>
+</section>
+<section>
+	<h2>posts in template</h2>
+	{#each postsInTemplate as post}
+		<p>{post.id}:{post.title}</p>
+	{/each}
 </section>
 <section>
 	<h2>posts</h2>
