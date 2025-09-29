@@ -44,17 +44,6 @@
 	>
 </section>
 <section>
-	<h2>posts2</h2>
-	{#each await posts2 as post}
-		<p>{post.id}:{post.title}</p>
-	{/each}
-	<button
-		onclick={() => {
-			posts2.refresh();
-		}}>refresh posts2</button
-	>
-</section>
-<section>
 	<h2>NoWorkingGetPosts</h2>
 	<NoWorkingGetPosts>
 		{#snippet children(posts)}
@@ -67,6 +56,17 @@
 		onclick={() => {
 			posts.refresh();
 		}}>refresh posts</button
+	>
+</section>
+<section>
+	<h2>posts2</h2>
+	{#each await posts2 as post}
+		<p>{post.id}:{post.title}</p>
+	{/each}
+	<button
+		onclick={() => {
+			posts2.refresh();
+		}}>refresh posts2</button
 	>
 </section>
 
