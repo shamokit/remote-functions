@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { getPosts } from '../lib/posts.remote';
 	import GetPosts from './GetPosts.svelte';
+	import NoWorkingGetPosts from './NoWorkingGetPosts.svelte';
 
 	const posts = getPosts('a');
 	const posts2 = getPosts('b');
@@ -36,6 +37,21 @@
 		onclick={() => {
 			posts2.refresh();
 		}}>refresh posts2</button
+	>
+</section>
+<section>
+	<h2>NoWorkingGetPosts</h2>
+	<NoWorkingGetPosts>
+		{#snippet children(posts)}
+			{#each posts as post}
+				<p>{post.id}:{post.title}</p>
+			{/each}
+		{/snippet}
+	</NoWorkingGetPosts>
+	<button
+		onclick={() => {
+			posts.refresh();
+		}}>refresh posts</button
 	>
 </section>
 
