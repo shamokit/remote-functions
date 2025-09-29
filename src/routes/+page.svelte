@@ -7,6 +7,7 @@
 	const posts2 = getPosts('b');
 
 	const postsInTemplate = await getPosts('a');
+	const postsInTemplateWithDerived = $derived(await getPosts('a'));
 </script>
 
 <section>
@@ -22,6 +23,12 @@
 <section>
 	<h2>posts in template</h2>
 	{#each postsInTemplate as post}
+		<p>{post.id}:{post.title}</p>
+	{/each}
+</section>
+<section>
+	<h2>posts in template with derived</h2>
+	{#each postsInTemplateWithDerived as post}
 		<p>{post.id}:{post.title}</p>
 	{/each}
 </section>
