@@ -1,20 +1,15 @@
 import * as v from 'valibot';
-import { query } from '$app/server';
+import { form } from '$app/server';
 
-export const getPosts = query(v.string(), async (a: string) => {
-	const id = crypto.randomUUID();
-	const posts = [
-		{
-			id: id,
-			title: 'Post 1',
-			content: 'Content 1',
-		},
-		{
-			id: a,
-			title: 'Post 2',
-			content: 'Content 2',
-		},
-	];
-
-	return posts;
-});
+export const createPost = form(
+	v.object({
+		title: v.pipe(v.string(), v.minLength(2)),
+	}),
+	async ({ title }) => {
+		const id = crypto.randomUUID();
+		return {
+			id,
+			title,
+		};
+	}
+);
