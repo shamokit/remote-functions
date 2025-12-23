@@ -1,24 +1,23 @@
 <script lang="ts">
+	import Article from '$lib/Article.svelte';
 	import { createPost } from '$lib/posts.remote';
 	import { getPosts } from '$lib/store.svelte';
 
 	const posts = $derived(getPosts());
 </script>
 
-{#each posts as post, i}
-	<article
-		data-view-transition-name={i === 0 && createPost.result
-			? 'post'
-			: undefined}
-	>
-		<h2>{post.title}</h2>
-		<p>本文が入ります</p>
-		<p>本文が入ります</p>
-	</article>
-{/each}
+<div class="posts">
+	{#each posts as post, i}
+		<Article
+			title={post.title}
+			useViewTransition={i === 0 && createPost.result ? true : false}
+		/>
+	{/each}
+</div>
 
 <style>
-	:global([data-view-transition-name='post']) {
-		view-transition-name: post;
+	.posts {
+		display: grid;
+		gap: 1rem;
 	}
 </style>

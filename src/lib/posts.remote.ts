@@ -7,6 +7,7 @@ export const createPost = form(
 	}),
 	async ({ title }) => {
 		const id = crypto.randomUUID();
+
 		return {
 			id,
 			title,

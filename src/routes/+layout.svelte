@@ -45,7 +45,6 @@
 		top: 0;
 		background-color: #fff;
 		padding: 0.5rem 1rem;
-		border-bottom: 1px solid #e0e0e0;
 	}
 	nav {
 		display: flex;
@@ -61,5 +60,8 @@
 	li {
 		padding: 0;
 		margin: 0;
+	}
+	main {
+		margin-top: 2rem;
 	}
 </style>
